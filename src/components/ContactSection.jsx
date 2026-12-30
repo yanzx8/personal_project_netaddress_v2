@@ -18,7 +18,8 @@ export default function ContactSection({ site }) {
         </p>
         <div className="contact-actions">
           <a className="btn contact-mail" href={lead.href}>
-            {lead.value}
+            <Icon name={lead.icon} size={18} />
+            <span>{lead.value}</span>
           </a>
           {site.resume.available && (
             <a

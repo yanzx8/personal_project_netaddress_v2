@@ -48,9 +48,9 @@ export const site = {
     },
   ],
   contacts: [
-    { label: '邮箱', value: '3329764334@qq.com', href: 'mailto:3329764334@qq.com', icon: 'mail' },
     { label: 'GitHub', value: 'github.com/yanzx8', href: 'https://github.com/yanzx8', icon: 'github' },
     { label: '博客', value: 'example.com/blog', href: 'https://example.com/blog', icon: 'link' },
+    { label: '邮箱', value: '3329764334@qq.com', href: 'mailto:3329764334@qq.com', icon: 'mail' },
   ],
   resume: { label: '下载简历', href: '/resume.pdf', available: true },
   seo: {
