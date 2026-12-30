@@ -1,159 +1,105 @@
-.project-card {
-  position: relative;
-  min-width: 0;
-}
-
-.project-card-inner {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  height: 100%;
-  padding: var(--space-4);
-  overflow: hidden;
-  background: rgba(30, 41, 59, 0.45);
-  border: 1px solid rgba(148, 163, 184, 0.1);
-  border-radius: var(--radius-lg);
-  transition: border-color var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
-}
-
-/* 卡片手电筒：鼠标位置决定边缘高光的中心 */
-.project-card-inner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  padding: 1px;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(
-    360px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(94, 234, 212, 0.55),
-    rgba(226, 232, 240, 0.12) 40%,
-    transparent 70%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity var(--dur-base) var(--ease);
-}
-
-.project-card-inner::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: radial-gradient(
-    360px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(94, 234, 212, 0.08),
-    transparent 50%
-  );
-  opacity: 0;
-  transition: opacity var(--dur-base) var(--ease);
-}
-
-.project-card-inner:hover {
-  border-color: rgba(148, 163, 184, 0.18);
-  transform: translateY(-2px);
-}
-
-.project-card-inner:hover::before,
-.project-card-inner:hover::after {
-  opacity: 1;
+.project-row {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
 }
 
 .project-thumb {
-  position: relative;
-  z-index: 3;
   display: block;
   overflow: hidden;
-  border-radius: var(--radius);
-  border: 1px solid rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 6px;
   background: var(--bg-card);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-base) var(--ease);
 }
 
 .project-thumb img {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
 }
 
-.project-info {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: var(--space-2);
-  padding: 0 var(--space-1) var(--space-1);
+.project-thumb:hover {
+  border-color: rgba(94, 234, 212, 0.45);
+  box-shadow: 0 0 24px -6px rgba(94, 234, 212, 0.28);
 }
 
-.project-meta {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--accent);
+.project-info {
+  min-width: 0;
 }
 
 .project-title {
   font-family: var(--font-sans);
-  font-size: var(--fs-h3);
+  font-size: 1.125rem;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.4;
   color: var(--text-strong);
   text-wrap: balance;
   overflow-wrap: break-word;
 }
 
 .project-title a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
   transition: color var(--dur-fast) var(--ease);
+}
+
+.project-title a .icon {
+  align-self: center;
+  color: var(--text-muted);
+  transition: transform var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
 .project-title a:hover {
   color: var(--white);
 }
 
+.project-title a:hover .icon {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
 .project-summary {
+  margin-top: var(--space-2);
   font-size: var(--fs-sm);
-  line-height: 1.7;
+  line-height: 1.75;
   color: var(--text-muted);
   overflow-wrap: anywhere;
 }
 
 .project-tags {
-  margin-top: var(--space-1);
+  margin-top: var(--space-3);
 }
 
-.project-more {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-top: auto;
-  padding-top: var(--space-3);
+.project-meta {
+  margin-top: var(--space-3);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  color: var(--accent);
+  color: var(--text-muted);
 }
 
-.project-more .icon {
-  transition: transform var(--dur-fast) var(--ease);
-}
+@media (max-width: 639px) {
+  .project-row {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: var(--space-4);
+  }
 
-.project-more:hover .icon {
-  transform: translateX(4px);
+  .project-summary {
+    font-size: 0.8125rem;
+    line-height: 1.65;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-card-inner,
-  .project-card-inner::before,
-  .project-card-inner::after,
-  .project-more .icon {
+  .project-thumb,
+  .project-title a,
+  .project-title a .icon {
     transition: none;
   }
 
-  .project-card-inner:hover {
+  .project-title a:hover .icon {
     transform: none;
   }
 }

@@ -1,5 +1,6 @@
 import AboutSection from '../components/AboutSection.jsx'
 import WorkSection from '../components/WorkSection.jsx'
+import SkillsSection from '../components/SkillsSection.jsx'
 import ContactSection from '../components/ContactSection.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 import Icon from '../components/Icon.jsx'
@@ -76,6 +77,7 @@ export default function Home() {
         <div className="home-main">
           <AboutSection site={site} />
           <WorkSection projects={projects} />
+          <SkillsSection site={site} />
           <ContactSection site={site} />
           <SiteFooter site={site} />
         </div>

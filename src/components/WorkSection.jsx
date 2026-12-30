@@ -7,7 +7,7 @@ export default function WorkSection({ projects }) {
       <h2 id="work-title" className="content-kicker">
         作品
       </h2>
-      <div className="work-grid">
+      <div className="work-list">
         {projects.map((project, index) => (
           <ProjectCard key={project.slug} project={project} index={index + 1} />
         ))}
