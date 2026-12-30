@@ -3,7 +3,7 @@
 | 项目 | 内容 |
 |---|---|
 | 文档编号 | IFC-20261230-01 |
-| 版本 | v1.0 |
+| 版本 | v1.1 |
 | 状态 | 已确认 |
 | 日期 | 2026-12-30 |
 | 关联方案 | [作品集网站 v2 技术方案](../specs/2026-12-30-portfolio-v2.md) |
@@ -23,14 +23,13 @@
 
 | 组件 | 输入 | 职责 |
 |---|---|---|
-| `Spotlight` | 无 | 挂载全局光斑监听，渲染固定背景光效层 |
-| `SiteHeader` | 无（读取 `site`） | 固定顶栏、导航、简历按钮、移动端菜单、滚动隐藏、当前分区高亮 |
-| `SideRails` | 无（读取 `site`） | 左侧社交竖排、右侧邮箱竖排；≤1080px 隐藏（避免与内容区重叠） |
-| `Hero` | `site` | 首页首屏：问候语、`name`、`title`、`tagline`、按钮 |
-| `AboutSection` | `site` | `#about`：简介、facts、技能分组 |
-| `WorkSection` | `projects` | `#projects`：项目卡片列表 |
-| `ProjectCard` | `project`, `index` | 单个项目卡片：封面、分类/年份、标题、摘要、标签、前 3 项指标、查看链接、指针高光 |
-| `ContactSection` | `site` | `#contact`：大号邮箱、其余联系方式、简历按钮 |
+| `Spotlight` | 无 | 挂载全局光斑监听，渲染固定背景光效层（左上角固定辉光 + 跟随指针柔光） |
+| `SiteHeader` | 无（读取 `site`） | 详情页与 404 的固定顶栏：导航、简历按钮、移动端菜单、滚动隐藏；首页返回 `null` 不渲染 |
+| `Home`（页面） | 无（读取 `site`、`projects`） | 首页左右分栏：左侧 `<aside>` 姓名、定位、tagline、简历按钮、分区导航（关于 / 作品 / 联系，滚动高亮）、联系图标；右侧内容区 `#about`、`#projects`、`#contact` 与版权行；<1024px 左栏折叠为顶部粘性导航条 |
+| `AboutSection` | `site` | `#about`：引导标题「关于」、简介段落、facts、技能栈 |
+| `WorkSection` | `projects` | `#projects`：引导标题「作品」、2 列项目卡片网格（<640px 单列） |
+| `ProjectCard` | `project`, `index` | 单个项目卡片：16:9 缩略图、分类·年份、标题、摘要、标签芯片、查看项目链接、指针环形描边高光 |
+| `ContactSection` | `site` | `#contact`：引导标题「联系」、标题「保持联系」、邮箱按钮、简历按钮、其余联系方式 |
 | `SiteFooter` | `site` | 版权行 |
 | `Reveal` | `as`, `delay`, `className`, `children` | 滚动显隐包装组件（IntersectionObserver） |
 | `ProjectGallery` | `items` | 界面截图列表；空数组不渲染 |
@@ -48,7 +47,7 @@ IconName 枚举：`arrow-right`、`arrow-left`、`arrow-up-right`、`download`�
 
 | 路径 | 页面 | `document.title` | 说明 |
 |---|---|---|---|
-| `/` | Home | `site.seo.title` | Hero、`#about`、`#projects`、`#contact` |
+| `/` | Home | `site.seo.title` | 左右分栏：左栏固定信息与分区导航，右栏 `#about`、`#projects`、`#contact` |
 | `/projects/:slug` | ProjectDetail | `<title> — <site.name>`；未知 slug 为 404 标题 | 项目详情 |
 | 其他 | NotFound | `页面未找到（404） — <site.name>` | 404 |
 
@@ -85,3 +84,4 @@ IconName 枚举：`arrow-right`、`arrow-left`、`arrow-up-right`、`download`�
 | 版本 | 日期 | 修改人 | 说明 |
 |---|---|---|---|
 | v1.0 | 2026-12-30 | Dev | 初稿：数据契约沿用 v1，组件改为 React，路由去掉 `/about` |
+| v1.1 | 2026-12-30 | Dev | 首页改为左右分栏（删除 `Hero`、`SideRails`，`SiteHeader` 首页不渲染），`ProjectCard` 改为缩略图卡片，`ContactSection` 调整结构 |
