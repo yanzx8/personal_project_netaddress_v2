@@ -3,11 +3,7 @@ import './AboutSection.css'
 
 export default function AboutSection({ site }) {
   return (
-    <section id="about" className="about" aria-labelledby="about-title">
-      <h2 id="about-title" className="content-kicker">
-        关于
-      </h2>
-
+    <section id="about" className="about" aria-label="关于">
       <Reveal className="about-text">
         {site.bio.map((paragraph, index) => (
           <p key={index}>{paragraph}</p>
