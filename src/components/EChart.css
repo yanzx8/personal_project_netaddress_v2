@@ -1,0 +1,29 @@
+.echart {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.echart-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.echart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+@media (max-width: 767px) {
+  .echart {
+    min-height: 260px;
+  }
+}

@@ -1,0 +1,5 @@
+.work-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(64px, 9vw, 104px);
+}
