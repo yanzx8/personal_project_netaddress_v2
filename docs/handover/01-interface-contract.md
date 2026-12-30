@@ -25,7 +25,7 @@
 |---|---|---|
 | `Spotlight` | 无 | 挂载全局光斑监听，渲染固定背景光效层 |
 | `SiteHeader` | 无（读取 `site`） | 固定顶栏、导航、简历按钮、移动端菜单、滚动隐藏、当前分区高亮 |
-| `SideRails` | 无（读取 `site`） | 左侧社交竖排、右侧邮箱竖排；<768px 隐藏 |
+| `SideRails` | 无（读取 `site`） | 左侧社交竖排、右侧邮箱竖排；≤1080px 隐藏（避免与内容区重叠） |
 | `Hero` | `site` | 首页首屏：问候语、`name`、`title`、`tagline`、按钮 |
 | `AboutSection` | `site` | `#about`：简介、facts、技能分组 |
 | `WorkSection` | `projects` | `#projects`：项目卡片列表 |
