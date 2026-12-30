@@ -32,7 +32,7 @@
 | FR-01 | 技术栈迁移 | React 18 + Vite + react-router-dom，纯 JS/JSX；CSS 变量 + 普通 CSS；字体自托管（Archivo Variable / Noto Sans SC / IBM Plex Mono）。 |
 | FR-02 | 首页单页分区 | `/`：Hero 首屏 → 关于（`#about`，简介、facts、技能）→ 作品（`#projects`）→ 联系（`#contact`）。 |
 | FR-03 | 手电筒光效 | 桌面端（`pointer: fine` 且未开启减少动效）全屏背景径向柔光跟随指针；项目卡片 hover 边缘高光；触屏/减少动效静态回退。 |
-| FR-04 | 顶栏与侧栏 | 固定顶栏：logo、编号导航（01. 关于 / 02. 作品 / 03. 联系）、简历按钮、滚动下隐上现、移动端全屏菜单；左侧社交竖排、右侧邮箱竖排（<768px 隐藏）。 |
+| FR-04 | 顶栏与侧栏 | 固定顶栏：logo、编号导航（01. 关于 / 02. 作品 / 03. 联系）、简历按钮、滚动下隐上现、移动端全屏菜单；左侧社交竖排、右侧邮箱竖排（≤1080px 隐藏）。 |
 | FR-05 | 项目详情页 | `/projects/:slug`：Hero、界面截图、背景与思路、技术架构、量化成果（指标 + ECharts 深色主题）、复盘、上下项目切换与左右方向键；未知 slug 显示 404 内容。 |
 | FR-06 | 404 页 | 未知路径显示 404 页，可返回首页。 |
 | FR-07 | 内容校验与首屏元信息 | `check:content` 基线输出不变；`initialMetaPlugin` 注入 home / 项目 / notFound 的首屏 title、description、og。 |
@@ -90,7 +90,7 @@
 | `scripts/check-content.mjs` | 复制 | 内容校验，逻辑不变 |
 | `public/_redirects`、`favicon.svg`、`resume.pdf`、`images/projects/**` | 新增/修改 | SPA 重写、图标、简历、深色占位图 |
 | `src/data/site.js`、`projects.js` | 复制 | 内容数据 |
-| `src/seo.js`、`src/router.jsx` | 新增 | 路由表与元信息 |
+| `src/seo.js` | 新增 | 路由元信息解析（首页 / 项目详情 / 404） |
 | `src/charts/theme.js` | 新增 | ECharts 深色主题常量 |
 | `src/styles/tokens.css`、`base.css` | 新增 | 设计令牌与基础样式 |
 | `src/hooks/*`、`src/components/*`、`src/pages/*` | 新增 | 页面与组件实现 |
@@ -137,7 +137,9 @@
 
 | 日期 | 命令 | 结果摘要 | 执行人 |
 |---|---|---|---|
-| | | | |
+| 2026-12-30 | `npm run check:content` | 退出码 0，输出「内容校验通过：项目 2 个，图表 4 张，示例项目 2 个」 | Dev |
+| 2026-12-30 | `npm run build` | 退出码 0，生成 `dist/`（仅有 JS chunk 超过 500 kB 的体积提示） | Dev |
+| 2026-12-30 | `npm run preview` + 无头 Chrome 冒烟 | `/`、`/projects/ai-knowledge-agent`、未知路径与未知 slug 均按预期渲染，控制台无报错；1440 与 375 宽无横向溢出；`#about` / `#projects` 锚点定位距顶 88px（不遮挡）；鼠标移动写入 `--spot-x/--spot-y`、卡片 hover 高光生效；减少动效下显隐直接可见；触摸模拟 `(pointer: fine)` 为 false；详情页 2 张图表渲染、方向键切换正常；直达详情页首屏 title/description 正确；移动端菜单展开后三项链接全部可见 | Dev |
 
 ## 变更记录
 
