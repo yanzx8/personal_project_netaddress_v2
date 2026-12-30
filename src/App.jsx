@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import Spotlight from './components/Spotlight.jsx'
 import SiteHeader from './components/SiteHeader.jsx'
-import SideRails from './components/SideRails.jsx'
 import Home from './pages/Home.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { resolvePathMeta } from './seo.js'
@@ -73,7 +72,6 @@ export default function App() {
         跳到主要内容
       </a>
       <SiteHeader />
-      <SideRails />
       <div className="app">
         <Routes>
           <Route path="/" element={<Home />} />

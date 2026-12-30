@@ -3,30 +3,24 @@ import './AboutSection.css'
 
 export default function AboutSection({ site }) {
   return (
-    <section id="about" className="section container about" aria-labelledby="about-title">
-      <Reveal as="h2" id="about-title" className="section-title">
-        <span className="section-num">01.</span>
-        关于我
-      </Reveal>
+    <section id="about" className="about" aria-labelledby="about-title">
+      <h2 id="about-title" className="content-kicker">
+        关于
+      </h2>
 
-      <div className="about-grid">
-        <Reveal className="about-text">
-          {site.bio.map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
+      <Reveal className="about-text">
+        {site.bio.map((paragraph, index) => (
+          <p key={index}>{paragraph}</p>
+        ))}
+        <dl className="about-facts">
+          {site.facts.map((fact) => (
+            <div key={fact.label} className="fact-row">
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
           ))}
-        </Reveal>
-        <Reveal className="about-facts" delay={60}>
-          <dl className="facts">
-            {site.facts.map((fact) => (
-              <div key={fact.label} className="fact-row">
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="about-tagline">{site.tagline}</p>
-        </Reveal>
-      </div>
+        </dl>
+      </Reveal>
 
       <Reveal className="about-skills" delay={60}>
         <h3 className="skills-title">技能栈</h3>

@@ -3,12 +3,11 @@ import './WorkSection.css'
 
 export default function WorkSection({ projects }) {
   return (
-    <section id="projects" className="section container work" aria-labelledby="work-title">
-      <h2 id="work-title" className="section-title">
-        <span className="section-num">02.</span>
+    <section id="projects" className="work" aria-labelledby="work-title">
+      <h2 id="work-title" className="content-kicker">
         作品
       </h2>
-      <div className="work-list">
+      <div className="work-grid">
         {projects.map((project, index) => (
           <ProjectCard key={project.slug} project={project} index={index + 1} />
         ))}

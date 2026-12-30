@@ -1,61 +1,48 @@
-.contact {
-  padding-bottom: clamp(64px, 8vw, 96px);
-}
-
 .contact-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 600px;
-  margin-inline: auto;
-  text-align: center;
-}
-
-.contact-overline {
-  margin-bottom: var(--space-4);
-  font-family: var(--font-mono);
-  font-size: var(--fs-sm);
-  color: var(--accent);
+  max-width: 36em;
 }
 
 .contact-title {
   font-family: var(--font-sans);
-  font-size: clamp(2.25rem, 6vw, 4rem);
+  font-size: var(--fs-h2);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.2;
   color: var(--text-strong);
   text-wrap: balance;
 }
 
 .contact-text {
-  max-width: 34em;
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
   font-size: var(--fs-body);
-  line-height: 1.85;
+  line-height: 1.75;
   color: var(--text-muted);
   overflow-wrap: anywhere;
 }
 
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
 .contact-mail {
-  margin-top: var(--space-7);
-  padding: 1rem 1.75rem;
-  font-size: var(--fs-sm);
   overflow-wrap: anywhere;
   max-width: 100%;
 }
 
 .contact-links {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-3) var(--space-6);
-  margin-top: var(--space-6);
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
 }
 
 .contact-link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  width: fit-content;
   font-size: var(--fs-sm);
   color: var(--text-muted);
   transition: color var(--dur-fast) var(--ease);
@@ -67,10 +54,6 @@
 
 .contact-value {
   overflow-wrap: anywhere;
-}
-
-.contact-resume {
-  margin-top: var(--space-6);
 }
 
 @media (prefers-reduced-motion: reduce) {

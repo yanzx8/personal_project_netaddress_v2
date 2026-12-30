@@ -1,4 +1,4 @@
-/** 基础样式：重置、排版、焦点、容器、按钮、标签、光效层与滚动显隐。 */
+/** 基础样式：重置、排版、焦点、容器、按钮、标签芯片、背景光效与滚动显隐。 */
 *,
 *::before,
 *::after {
@@ -15,7 +15,7 @@ html {
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--text);
+  color: var(--text-muted);
   font-family: var(--font-sans);
   font-size: var(--fs-body);
   line-height: 1.7;
@@ -65,7 +65,7 @@ button {
 }
 
 ::selection {
-  background: var(--line);
+  background: var(--line-strong);
   color: var(--white);
 }
 
@@ -93,21 +93,29 @@ button {
   z-index: 1;
 }
 
+/* 背景层：左上角固定的深蓝辉光 + 跟随鼠标的柔光（手电筒） */
 .spotlight {
   position: fixed;
   inset: 0;
   z-index: var(--z-spot);
   pointer-events: none;
+  background: radial-gradient(900px circle at 8% 0%, rgba(37, 99, 235, 0.22), transparent 60%);
+}
+
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   opacity: 0;
   transition: opacity var(--dur-base) var(--ease);
   background: radial-gradient(
-    600px circle at var(--spot-x, 50vw) var(--spot-y, 50vh),
-    rgba(100, 255, 218, 0.08),
-    transparent 40%
+    600px circle at var(--spot-x, 20vw) var(--spot-y, 10vh),
+    rgba(56, 189, 248, 0.1),
+    transparent 50%
   );
 }
 
-.spotlight-on .spotlight {
+.spotlight-on .spotlight::after {
   opacity: 1;
 }
 
@@ -141,12 +149,21 @@ button {
 }
 
 .section {
-  padding-block: clamp(72px, 10vw, 128px);
+  padding-block: clamp(56px, 7vw, 96px);
 }
 
 section[id],
 footer[id] {
   scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.content-kicker {
+  margin-bottom: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
 }
 
 .section-title {
@@ -168,7 +185,7 @@ footer[id] {
   flex: 1;
   min-width: 24px;
   height: 1px;
-  background: var(--line);
+  background: var(--line-strong);
   margin-top: 0.35em;
 }
 
@@ -180,37 +197,33 @@ footer[id] {
   color: var(--accent);
 }
 
-.gear {
-  font-family: var(--font-mono);
-  font-size: var(--fs-sm);
-  color: var(--accent);
-}
-
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: 0.8rem 1.5rem;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--accent);
+  padding: 0.75rem 1.35rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.5);
+  color: var(--text-strong);
   font-family: var(--font-sans);
   font-size: var(--fs-sm);
   font-weight: 500;
   line-height: 1.4;
-  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
-    transform var(--dur-fast) var(--ease);
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
 
 .btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
   background: var(--accent-tint);
   transform: translateY(-2px);
 }
 
 .btn-sm {
-  padding: 0.5rem 1rem;
+  padding: 0.45rem 1rem;
   font-size: var(--fs-xs);
 }
 
@@ -219,19 +232,32 @@ footer[id] {
   color: var(--text-strong);
 }
 
-.btn-ghost:hover {
-  border-color: var(--accent);
-  background: var(--accent-tint);
-}
-
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-3);
+  gap: var(--space-2);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   line-height: 1.5;
   color: var(--text-muted);
+}
+
+/* 标签芯片：深色底 + 青绿文字，参照线上站点的标签样式 */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chips li {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.8;
+  white-space: nowrap;
 }
 
 .seal-mark {
@@ -273,5 +299,9 @@ footer[id] {
 
   .btn:hover {
     transform: none;
+  }
+
+  .spotlight::after {
+    transition: none;
   }
 }

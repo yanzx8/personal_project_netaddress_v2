@@ -5,7 +5,6 @@ import './ProjectCard.css'
 
 export default function ProjectCard({ project, index }) {
   const href = `/projects/${project.slug}`
-  const topMetrics = project.metrics.slice(0, 3)
 
   const handleMove = (event) => {
     if (event.pointerType !== 'mouse') return
@@ -16,9 +15,9 @@ export default function ProjectCard({ project, index }) {
   }
 
   return (
-    <Reveal as="article" className={`project-card${index % 2 === 0 ? ' is-flipped' : ''}`}>
-      <div className="project-media">
-        <Link className="project-cover" to={href} aria-label={`查看项目：${project.title}`}>
+    <Reveal as="article" className="project-card" delay={(index - 1) * 60}>
+      <div className="project-card-inner" onPointerMove={handleMove}>
+        <Link className="project-thumb" to={href} aria-label={`查看项目：${project.title}`}>
           <img
             src={project.cover.src}
             alt={project.cover.alt}
@@ -26,41 +25,24 @@ export default function ProjectCard({ project, index }) {
             decoding="async"
           />
         </Link>
-      </div>
-
-      <div className="project-body" onPointerMove={handleMove}>
-        <p className="project-overline">
-          <span>
+        <div className="project-info">
+          <p className="project-meta">
             {project.category} · {project.year}
-          </span>
-          <span className="project-no">图号 {project.index}</span>
-        </p>
-        <h3 className="project-title">
-          <Link to={href}>{project.title}</Link>
-        </h3>
-        <p className="project-summary">{project.summary}</p>
-        {topMetrics.length > 0 && (
-          <dl className="project-metrics">
-            {topMetrics.map((metric) => (
-              <div key={metric.label} className="project-metric">
-                <dt>{metric.label}</dt>
-                <dd>
-                  {metric.value}
-                  <span>{metric.unit}</span>
-                </dd>
-              </div>
+          </p>
+          <h3 className="project-title">
+            <Link to={href}>{project.title}</Link>
+          </h3>
+          <p className="project-summary">{project.summary}</p>
+          <ul className="chips project-tags" aria-label="技术标签">
+            {project.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
             ))}
-          </dl>
-        )}
-        <ul className="tags project-tags" aria-label="技术标签">
-          {project.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
-        <Link className="project-more" to={href}>
-          <span>查看项目</span>
-          <Icon name="arrow-right" size={16} />
-        </Link>
+          </ul>
+          <Link className="project-more" to={href}>
+            <span>查看项目</span>
+            <Icon name="arrow-right" size={16} />
+          </Link>
+        </div>
       </div>
     </Reveal>
   )

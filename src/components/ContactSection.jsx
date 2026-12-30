@@ -7,18 +7,31 @@ export default function ContactSection({ site }) {
   const others = site.contacts.filter((contact) => contact.href !== lead.href)
 
   return (
-    <section id="contact" className="section container contact" aria-labelledby="contact-title">
+    <section id="contact" className="contact" aria-labelledby="contact-title">
+      <h2 className="content-kicker">联系</h2>
       <Reveal className="contact-inner">
-        <p className="contact-overline">03. 下一步</p>
-        <h2 id="contact-title" className="contact-title">
+        <h3 id="contact-title" className="contact-title">
           保持联系
-        </h2>
+        </h3>
         <p className="contact-text">
           如果你对我的项目或经历感兴趣，欢迎发邮件交流，或者通过下面的方式找到我。
         </p>
-        <a className="btn contact-mail" href={lead.href}>
-          {lead.value}
-        </a>
+        <div className="contact-actions">
+          <a className="btn contact-mail" href={lead.href}>
+            {lead.value}
+          </a>
+          {site.resume.available && (
+            <a
+              className="btn btn-ghost"
+              href={site.resume.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="download" size={16} />
+              <span>{site.resume.label}</span>
+            </a>
+          )}
+        </div>
         {others.length > 0 && (
           <ul className="contact-links">
             {others.map((contact) => {
@@ -39,14 +52,6 @@ export default function ContactSection({ site }) {
               )
             })}
           </ul>
-        )}
-        {site.resume.available && (
-          <div className="contact-resume">
-            <a className="btn btn-ghost" href={site.resume.href} target="_blank" rel="noopener noreferrer">
-              <Icon name="download" size={16} />
-              <span>{site.resume.label}</span>
-            </a>
-          </div>
         )}
       </Reveal>
     </section>

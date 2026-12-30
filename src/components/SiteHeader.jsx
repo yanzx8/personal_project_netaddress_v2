@@ -43,6 +43,9 @@ export default function SiteHeader() {
     return () => window.removeEventListener('keydown', onKeydown)
   }, [open])
 
+  // 首页使用左右分栏（左侧固定信息与分区导航），不渲染顶栏
+  if (isHome) return null
+
   return (
     <header className={`site-header${hidden ? ' is-hidden' : ''}${open ? ' is-open' : ''}`}>
       <nav className="header-inner container" aria-label="主导航">

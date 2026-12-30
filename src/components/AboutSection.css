@@ -1,14 +1,8 @@
-.about-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: clamp(32px, 5vw, 64px);
-  align-items: start;
-}
-
 .about-text p {
-  max-width: 38em;
-  font-size: var(--fs-body);
-  line-height: 1.85;
+  max-width: 40em;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--text-muted);
   overflow-wrap: anywhere;
 }
 
@@ -17,27 +11,23 @@
 }
 
 .about-facts {
-  padding: var(--space-5);
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-
-.facts {
-  display: flex;
-  flex-direction: column;
+  max-width: 32em;
+  margin-top: var(--space-6);
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
 }
 
 .fact-row {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
+  grid-template-columns: 5rem minmax(0, 1fr);
   gap: var(--space-3);
   padding-block: var(--space-3);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
 }
 
 .fact-row dt {
-  font-size: var(--fs-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.9;
   color: var(--text-muted);
 }
 
@@ -47,36 +37,29 @@
   overflow-wrap: anywhere;
 }
 
-.about-tagline {
-  margin-top: var(--space-4);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  line-height: 1.7;
-  color: var(--accent);
-}
-
 .about-skills {
-  margin-top: clamp(40px, 6vw, 64px);
+  margin-top: var(--space-7);
 }
 
 .skills-title {
   margin-bottom: var(--space-5);
-  font-family: var(--font-sans);
-  font-size: var(--fs-h3);
-  font-weight: 700;
-  color: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
 }
 
 .skill-groups {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-6) clamp(32px, 5vw, 64px);
+  gap: var(--space-6) var(--space-7);
 }
 
 .skill-group-name {
   margin: 0 0 var(--space-3);
   padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   font-weight: 500;
@@ -92,7 +75,7 @@
 
 .skill-item {
   position: relative;
-  padding-left: 20px;
+  padding-left: 18px;
   font-size: var(--fs-sm);
   line-height: 1.6;
   overflow-wrap: anywhere;
@@ -115,12 +98,7 @@
 }
 
 @media (max-width: 767px) {
-  .about-grid,
   .skill-groups {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .about-grid {
-    gap: var(--space-6);
   }
 }
